@@ -1,0 +1,9 @@
+{
+  "name": "mini-blockchain",
+  "version": "1.0.0",
+  "description": "Mini blockchain lab: SHA-256, proof of work, validation and tamper test",
+  "main": "demo.js",
+  "scripts": { "start": "node demo.js" },
+  "author": "MANZI BAHIZI Bertin",
+  "license": "ISC"
+}

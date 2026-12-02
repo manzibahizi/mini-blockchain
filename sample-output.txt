@@ -1,0 +1,39 @@
+=== STEPS 1-5: Cooperative deliveries chain (no proof of work) ===
+Block 0 | nonce     0 | prev 0... | hash 655ac608e5aa7d87... | "Genesis block"
+Block 1 | nonce     0 | prev 655ac608e5aa7d87... | hash 75691f850829f389... | {"farmer":"Uwimana","kg":120}
+Block 2 | nonce     0 | prev 75691f850829f389... | hash e7961d840346d88b... | {"farmer":"Mukamana","kg":95}
+Block 3 | nonce     0 | prev e7961d840346d88b... | hash 132aa6a1540bd254... | {"farmer":"Habimana","kg":150}
+isChainValid(): true
+
+Tamper: block 2 data changed (95 kg -> 950 kg)
+isChainValid(): false -> block 2: stored hash does not match its contents
+Attacker recalculates block 2 hash -> isChainValid(): false -> block 3: previousHash does not match the hash of block 2
+
+=== STEP 6: Proof of work (hash must start with "000") ===
+Block 0 | nonce  2063 | prev 0... | hash 000136d7ef8b3023... | "Genesis block"
+Block 1 | nonce  1162 | prev 000136d7ef8b3023... | hash 000d2375bfe9a849... | {"farmer":"Uwimana","kg":120}
+Block 2 | nonce  5136 | prev 000d2375bfe9a849... | hash 0008b1765509a08d... | {"farmer":"Mukamana","kg":95}
+Block 3 | nonce  9660 | prev 0008b1765509a08d... | hash 0000563e3b91802a... | {"farmer":"Habimana","kg":150}
+isChainValid(): true
+
+Tamper block 2 -> isChainValid(): false -> block 2: stored hash does not match its contents
+Re-mine block 2 only -> isChainValid(): false -> block 3: previousHash does not match the hash of block 2
+Re-mine block 3 too  -> isChainValid(): true (extra work 2.1 ms)
+
+Mining time by difficulty (average of 5 runs):
+Difficulty | Avg nonce attempts | Avg time (ms)
+         3 |               6480 |           6.0
+         4 |              74233 |          79.8
+         5 |            1915638 |        2428.0
+
+=== STEP 7 (extension): Merkle root of 4 transactions ===
+Merkle root          : b2d544f997ccc66f...
+After changing 1 tx  : 4cb2f6085316abbf...
+Roots equal?         : false
+
+=== SUMMARY OF CHECKS ===
+PASS  Valid chain returns true
+PASS  Tampered chain returns false
+PASS  PoW chain valid, all hashes start with 000
+PASS  Higher difficulty takes much longer (5 > 4 > 3)
+PASS  Changing one transaction changes the Merkle root
