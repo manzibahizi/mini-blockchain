@@ -1,4 +1,4 @@
-// demo.js - runs every step of the 1.7 lab and prints the results
+// assignment.js - runs every step of the 1.7 lab and prints the results
 const { Block, Blockchain } = require("./blockchain");
 const { merkleRoot } = require("./merkle");
 
