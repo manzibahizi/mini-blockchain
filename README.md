@@ -12,11 +12,11 @@ A minimal blockchain in Node.js (no dependencies) that shows:
 
 ## Run
 ```
-node demo.js
+node assignment.js
 ```
 Requires Node.js 18 or newer.
 
 ## Files
 - `blockchain.js` - Block and Blockchain classes (calculateHash, mine, addBlock, isChainValid)
 - `merkle.js` - Merkle root (step 7, extension)
-- `demo.js` - runs steps 1-7 of the lab guide and prints the results
+- `assignment.js` - runs steps 1-7 of the lab guide and prints the results
